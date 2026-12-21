@@ -27,26 +27,21 @@ public class Main {
             graph[v1].add(new int[]{v2, w});
         }
 
+        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(o -> o[1]));
+
         int[] costs = new int[v + 1];
         Arrays.fill(costs, Integer.MAX_VALUE);
         costs[n] = 0;
-
-        PriorityQueue<int[]> pq =
-                new PriorityQueue<>(Comparator.comparingInt(o -> o[1]));
-
-        pq.add(new int[]{n, 0});
+        pq.add(new int[]{n, costs[n]});
 
         while (!pq.isEmpty()) {
             int[] curr = pq.poll();
 
-            int vertex = curr[0];
-            int cost = curr[1];
+            if (curr[1] > costs[curr[0]]) continue;
 
-            if (cost > costs[vertex]) continue;
-
-            for (int[] next : graph[vertex]) {
+            for (int[] next : graph[curr[0]]) {
                 int nextVertex = next[0];
-                int nextCost = cost + next[1];
+                int nextCost = curr[1] + next[1];
 
                 if (nextCost < costs[nextVertex]) {
                     costs[nextVertex] = nextCost;
